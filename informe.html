@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página principal</title> 
+  <link rel="stylesheet" type="text/css" href="styles.css">
+   <style>
+    /* ===== HISTOGRAMA ===== */
+    .histograma-section {
+      background-color: #f4f4f4;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .histograma-section h2 {
+      color: #063;
+      margin-bottom: 40px;
+    }
+
+    .histograma {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 300px;
+      width: 80%;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 20px 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .grupo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .barra {
+      width: 50px;
+      background-color: #4a707a;
+      border-radius: 6px 6px 0 0;
+      position: relative;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .barra:hover {
+      background-color: #2e4d55;
+      transform: scale(1.05);
+    }
+
+    .b1 { height: 80px; }
+    .b2 { height: 150px; }
+    .b3 { height: 220px; }
+    .b4 { height: 180px; }
+    .b5 { height: 100px; }
+
+    .label {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head> 
+  <!-- ======= SECCIÓN HISTOGRAMA ======= -->
+<section class="histograma-section">
+  <h2>Histograma de ejemplo</h2>
+  <div class="histograma">
+    <div class="grupo">
+      <div class="barra b1"></div>
+      <div class="label">0-10</div>
+    </div>
+    <div class="grupo">
+      <div class="barra b2"></div>
+      <div class="label">10-20</div>
+    </div>
+    <div class="grupo">
+      <div class="barra b3"></div>
+      <div class="label">20-30</div>
+    </div>
+    <div class="grupo">
+      <div class="barra b4"></div>
+      <div class="label">30-40</div>
+    </div>
+    <div class="grupo">
+      <div class="barra b5"></div>
+      <div class="label">40-50</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>  
+<html lang="es">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>Registro</title>  
+ 
+  <!-- Librería jsPDF para generar PDF -->  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>  
+ 
+  <style>  
+    body {  
+      font-family: Arial, sans-serif;  
+      margin: 0;  
+      padding: 0;
+
+      /* ===== IMAGEN DE FONDO EN TODA LA PÁGINA ===== */
+      background-image: url("C:/Users/blanq/Downloads/margen10.jpg");
+      background-size: cover;          
+      background-position: center;     
+      background-repeat: no-repeat;    
+      background-attachment: fixed;    
+    }  
+ 
+    .contenedor {  
+      width: 100%;  
+      display: flex;  
+      justify-content: flex-end; /* Mueve el formulario a la derecha */ 
+      align-items: flex-start; 
+      margin-top: 10px;  
+      padding: 10px; 
+    }  
+ 
+    .imagen { 
+      display: none; /* ya no se necesita la imagen a la izquierda */ 
+    } 
+ 
+    .form {  
+      width: 350px;  
+      background: rgba(255,255,255,0.88); /* fondo semitransparente */
+      padding: 30px;  
+      border-radius: 12px;  
+      box-shadow: 0 0 20px rgba(0,0,0,0.25);  
+    }  
+ 
+    .title {  
+      font-size: 28px;  
+      font-weight: bold;  
+      text-align: center;  
+      margin-bottom: 10px;  
+    }  
+ 
+    .message {  
+      color: #444;  
+      text-align: center;  
+      margin-bottom: 20px;  
+    }  
+ 
+    label {  
+      position: relative;  
+      display: block;  
+      margin-bottom: 20px;  
+    }  
+ 
+    .input {  
+      width: 100%;  
+      padding: 12px;  
+      border: 1px solid #ccc;  
+      border-radius: 6px;  
+      outline: none;  
+      font-size: 15px;  
+    }  
+ 
+    span {  
+      position: absolute;  
+      top: -8px;  
+      left: 10px;  
+      background: white;  
+      padding: 0 5px;  
+      font-size: 13px;  
+      color: #333;  
+    }  
+ 
+    .submit {  
+      width: 100%;  
+      padding: 12px;  
+      background: #007bff;  
+      color: white;  
+      border: none;  
+      border-radius: 6px;  
+      cursor: pointer;  
+      font-size: 16px;  
+    }  
+ 
+    .submit:hover {  
+      background: #0056b3;  
+    }  
+ 
+    .mensaje-exito {  
+      margin-top: 20px;  
+      padding: 12px;  
+      background: #e2ffe4;  
+      color: #00832d;  
+      border-left: 4px solid #00a53c;  
+      display: none;  
+      border-radius: 4px;  
+    }  
+  </style>  
+ 
+</head>  
+<body>  
+ 
+<div class="contenedor"> 
+ 
+  <!-- IMAGEN ELIMINADA, YA NO ES NECESARIA --> 
+ 
+  <!-- FORMULARIO A LA DERECHA --> 
+  <form class="form" id="registroForm">  
+    <p class="title">Registro</p>  
+    <p class="message">Ingresa tus datos</p>  
+ 
+    <label>  
+      <input class="input" type="text" name="nombre" required>  
+      <span>Nombre:</span>  
+    </label>  
+ 
+    <label>  
+      <input class="input" type="text" name="calle" required>  
+      <span>Calle:</span>  
+    </label>  
+ 
+    <label>  
+      <input class="input" type="tel" name="celular" required>  
+      <span>Celular:</span>  
+    </label>  
+ 
+    <label>  
+      <input class="input" type="number" name="dia" min="1" max="31" required>  
+      <span>Día:</span>  
+    </label>  
+ 
+    <label>  
+      <select class="input" name="mes" required>  
+        <option value="">Selecciona un mes</option>  
+        <option>Enero</option>  
+        <option>Febrero</option>  
+        <option>Marzo</option>  
+        <option>Abril</option>  
+        <option>Mayo</option>  
+        <option>Junio</option>  
+        <option>Julio</option>  
+        <option>Agosto</option>  
+        <option>Septiembre</option>  
+        <option>Octubre</option>  
+        <option>Noviembre</option>  
+        <option>Diciembre</option>  
+      </select>  
+      <span>Mes:</span>  
+    </label>  
+ 
+    <label>  
+      <select class="input" name="hora" required>  
+        <option value="">Selecciona un horario</option>  
+        <option>10:00 am - 1:00 pm</option>  
+        <option>3:00 pm - 5:00 pm</option>  
+        <option>12:00 am - 6:00 am</option>  
+      </select>  
+      <span>Hora:</span>  
+    </label>  
+ 
+    <label>  
+      <select class="input" name="colonia" required>  
+        <option value="">Selecciona una colonia</option>  
+        <option>Santa María Aztahuacán</option>  
+        <option>Vicente Guerrero</option>  
+        <option>Ejército de Oriente</option>  
+        <option>La Colmena</option>  
+        <option>Desarrollo Urbano Quetzalcóatl</option>  
+        <option>Santa Cruz Meyehualco</option>  
+        <option>Ermita Zaragoza</option>  
+        <option>San Martha Sur</option>  
+        <option>San Martha Norte</option>  
+        <option>Juan Escutia</option>  
+        <option>Lomas de Zaragoza</option>  
+        <option>Gamesa</option>  
+      </select>  
+      <span>Colonia:</span>  
+    </label>  
+ 
+    <button type="submit" class="submit">GUARDAR</button>  
+ 
+    <p id="mensajeExito" class="mensaje-exito"></p>  
+ 
+  </form>  
+ 
+</div> 
+ 
+<script>  
+document.querySelector("#registroForm").addEventListener("submit", async function(e) {  
+  e.preventDefault();  
+ 
+  const { jsPDF } = window.jspdf;  
+ 
+  let nombre = this.nombre.value;  
+  let calle = this.calle.value;  
+  let celular = this.celular.value;  
+  let dia = this.dia.value;  
+  let mes = this.mes.value;  
+  let hora = this.hora.value;  
+  let colonia = this.colonia.value;  
+ 
+  // Mostrar mensaje en pantalla  
+  let mensaje = `  
+    ✔ Registro completado:<br><br>  
+    📅 Día: <b>${dia} de ${mes}</b><br>  
+    ⏰ Hora: <b>${hora}</b><br>  
+    🏘 Colonia: <b>${colonia}</b>  
+  `;  
+  document.getElementById("mensajeExito").innerHTML = mensaje;  
+  document.getElementById("mensajeExito").style.display = "block";  
+ 
+  // Crear PDF  
+  const pdf = new jsPDF();  
+ 
+  pdf.setFontSize(18);  
+  pdf.text("Comprobante de Registro", 20, 20);  
+ 
+  pdf.setFontSize(12);  
+  pdf.text(`Nombre: ${nombre}`, 20, 40);  
+  pdf.text(`Calle: ${calle}`, 20, 50);  
+  pdf.text(`Celular: ${celular}`, 20, 60);  
+  pdf.text(`Día: ${dia} de ${mes}`, 20, 70);  
+  pdf.text(`Horario: ${hora}`, 20, 80);  
+  pdf.text(`Colonia: ${colonia}`, 20, 90);  
+ 
+  // Descargar PDF  
+  pdf.save("Comprobante_Registro.pdf");  
+ 
+  this.reset();  
+});  
+</script>  
+ 
+</body>  
+</html>
+
+
